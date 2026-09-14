@@ -1,0 +1,41 @@
+{
+  "domain": "eddychang.com",
+  "site_name": "Eddy Chang",
+
+  "ehf_base": "https://ecrealty.ca",
+  "ehf_note": "Where every buyer-search link points. Interim: the myRealPage site still answers at ecrealty.ca. Once edmontonhomefinders.ca points at myRealPage, change this to https://www.edmontonhomefinders.ca and rebuild.",
+
+  "forms_endpoint": "",
+  "forms_note": "The Apps Script web-app URL (ends in /exec) from forms-endpoint/. Empty = forms fall back to opening the visitor's email app.",
+
+  "ga4_id": "",
+  "ga4_note": "Google Analytics 4 measurement ID (G-XXXXXXX). Empty = no analytics snippet (Phase 3).",
+
+  "show_market": false,
+  "show_market_note": "false = the three market dashboard pages, the Market menu, the homepage market section and the footer Market Stats link are left out of the build. Set true and rebuild to publish them.",
+
+  "dashboards_root": "../../City of Edmonton Data",
+  "dashboards": [
+    {
+      "path": "market-stats/",
+      "title": "Edmonton Market Stats",
+      "description": "Monthly prices, sales, inventory and absorption for the City of Edmonton and the Greater Edmonton Area, from REALTORS® Association of Edmonton data.",
+      "source": "Website Files/Market Stats Dashboard/index.html",
+      "companions": []
+    },
+    {
+      "path": "neighbourhoods/",
+      "title": "Edmonton Neighbourhood Analytics",
+      "description": "Sold counts, average prices, over-list sales and days on market for every Edmonton neighbourhood, by property type.",
+      "source": "Website Files/Neighbourhood Analytics/index.html",
+      "companions": ["Website Files/Neighbourhood Analytics/neighbourhood_data.js"]
+    },
+    {
+      "path": "sold-to-list/",
+      "title": "Sold vs. List Price by Price Range",
+      "description": "How close Edmonton homes sell to their asking price, by price range and property type, over the last 12 months and the last 30 days.",
+      "source": "Data/HTML Files/sold_to_list_by_price_range.html",
+      "companions": []
+    }
+  ]
+}

@@ -1,0 +1,157 @@
+/* page.css — base typography and the section styles for EddyChang.com pages.
+   Not loaded by the market dashboard pages (they carry their own styles);
+   the chrome shared with those lives in site.css. */
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:110px}
+body{margin:0;background:#fff;color:var(--ink);font:400 17px/1.7 var(--font);text-align:left}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:6px}
+img{max-width:100%}
+h1,h2,h3,p,blockquote,figure{margin:0}
+h1,h2,h3{font-weight:400;line-height:1.12;letter-spacing:-.04em}
+h2{font-size:clamp(34px,3.7vw,52px)}
+h3{font-size:30px}
+p{color:var(--muted)}
+.section-top{display:flex;justify-content:space-between;align-items:end;gap:50px;margin-bottom:45px}
+.section-top p{max-width:380px}
+
+/* Hero */
+.hero{min-height:740px;height:86vh;max-height:930px;position:relative;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;padding:155px 30px 90px;background:linear-gradient(90deg,rgba(15,17,16,.58),rgba(15,17,16,.45)),url(../img/hero-living-room.jpg) center 65%/cover}
+.hero-content{max-width:970px}
+.hero .ec-eyebrow{color:#fff;margin-bottom:25px}
+.hero h1{font-size:clamp(44px,5vw,72px);line-height:1.1}
+.hero p{max-width:630px;margin:27px auto 30px;color:#fff;font-size:18px;line-height:1.7}
+.hero .ec-btn{background:#fff;border-color:#fff;color:var(--ink);padding:19px 29px}
+.hero .ec-btn:hover{background:var(--paper);border-color:var(--paper)}
+.hero-paths{display:flex;justify-content:center;gap:30px;margin-top:24px;font-size:14px;flex-wrap:wrap}
+.hero-paths a{border-bottom:1px solid #ffffff65}
+
+/* Intro */
+.intro{background:var(--paper);padding:90px 0}
+.intro-grid{display:grid;grid-template-columns:1fr 1fr;gap:85px;align-items:center}
+.portrait{width:100%;height:550px;object-fit:cover;object-position:center 30%;display:block}
+.intro h2{margin-bottom:16px}
+.intro .ec-accent{font-size:26px;margin-bottom:25px;color:var(--ink)}
+.intro p{margin-bottom:22px}
+.intro .ec-btn{margin-top:8px}
+
+/* Services */
+.services{padding:95px 0}
+.service-grid{display:grid;grid-template-columns:1fr 1fr;gap:44px}
+.service img{width:100%;height:300px;object-fit:cover;display:block}
+.service-copy{padding:30px 0 0}
+.service-copy .ec-eyebrow{color:var(--sand);margin-bottom:14px}
+.service-copy h3{margin-bottom:17px}
+.service-copy p{max-width:500px;margin-bottom:25px}
+.service-copy .ec-btn{margin-right:18px}
+
+/* Process */
+.process{background:var(--ink);color:#fff;padding:85px 0}
+.process p{color:#d0cec8}
+.process .ec-eyebrow{color:var(--paper)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:50px;margin-top:48px}
+.step{border-top:1px solid #626159;padding-top:25px}
+.step .num{color:var(--paper);font-size:16px;display:block;margin-bottom:26px}
+.step h3{font-size:25px;margin-bottom:17px}
+
+/* Market cards */
+.market{padding:90px 0}
+.card-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.card-grid.four{grid-template-columns:repeat(2,1fr)}
+.card{background:#fff;border:1px solid var(--line);padding:32px;display:flex;flex-direction:column}
+.card .ec-eyebrow{color:var(--sand);margin-bottom:14px}
+.card h3{font-size:24px;margin-bottom:12px}
+.card p{flex:1;margin-bottom:22px}
+
+/* Testimonials */
+.testimonials{background:var(--paper);padding:90px 0}
+.testimonials .section-top{align-items:center}
+.reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.review{background:#fff;padding:32px;display:flex;flex-direction:column}
+.review blockquote{margin:23px 0 26px;font-size:17px;line-height:1.8;flex:1}
+.review cite{font-style:normal;font-size:14px;font-weight:600}
+.review small{display:block;color:#706d64;font-size:13px;font-weight:400;margin-top:3px}
+.stars{color:#8b7444;letter-spacing:.16em;font-size:16px;white-space:nowrap}
+.google-summary{flex-shrink:0;text-align:right}
+.google-rating{display:flex;align-items:center;justify-content:flex-end;gap:12px;font-size:22px}
+.google-summary p{font-size:14px;margin-top:4px;color:#5c594f}
+
+/* Communities */
+.areas{padding:85px 0}
+.area-grid{display:grid;grid-template-columns:repeat(4,1fr);column-gap:30px;margin-top:32px}
+.area-grid a{padding:21px 0;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:20px;font-size:16px}
+.area-grid a:hover{color:#7b673e}
+
+/* Contact band */
+.contact{background:var(--paper);text-align:center;padding:85px 24px}
+.contact h2{max-width:750px;margin:0 auto 23px}
+.contact p{max-width:570px;margin:0 auto 28px}
+.contact-options{display:flex;justify-content:center;gap:25px;flex-wrap:wrap;margin-top:24px;font-size:15px}
+
+/* Interior pages */
+.page-head{background:var(--paper);padding:80px 0 60px}
+.page-head h1{font-size:clamp(40px,4.5vw,64px)}
+.page-head .lede{max-width:680px;margin-top:22px;font-size:19px;color:var(--ink)}
+.prose{max-width:780px;padding:70px 0}
+.prose.tight{padding:0}
+.prose p{margin-bottom:22px}
+.prose h2{font-size:clamp(28px,3vw,40px);margin:50px 0 18px}
+.prose h2:first-child{margin-top:0}
+.prose h3{font-size:24px;margin:34px 0 12px}
+.prose ul{color:var(--muted);padding-left:22px;margin:0 0 22px}
+.prose li{margin-bottom:8px}
+.prose .ec-btn{margin:6px 18px 6px 0}
+.prose .meta{font-size:14px;color:var(--sand)}
+.section-pad{padding:0 0 70px}
+.h2{font-size:clamp(28px,3vw,40px);margin:0 0 30px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:60px;padding:70px 0;align-items:start}
+.split.about-split{grid-template-columns:5fr 7fr}
+.about-photo img{width:100%;height:auto;display:block}
+.contact-card{background:var(--paper);padding:36px}
+.contact-card h3{font-size:24px;margin-bottom:14px}
+.contact-card p{margin-bottom:10px}
+.contact-card .ec-eyebrow{margin:26px 0 8px;color:var(--sand)}
+.contact-card a{border-bottom:1px solid #b9b3a6}
+
+/* Forms */
+.form{display:grid;grid-template-columns:1fr 1fr;gap:22px 26px;position:relative}
+.form .full{grid-column:1/-1}
+.form label{display:block;font-size:13px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;margin-bottom:8px}
+.form .opt{font-weight:400;text-transform:none;letter-spacing:0;color:var(--sand)}
+.form input,.form select,.form textarea{width:100%;padding:14px 16px;border:1px solid #b9b3a6;background:#fff;font:400 16px/1.5 var(--font);color:var(--ink);border-radius:0;-webkit-appearance:none;appearance:none}
+.form textarea{min-height:140px;resize:vertical}
+.form input:focus,.form select:focus,.form textarea:focus{outline:2px solid var(--gold);outline-offset:0;border-color:var(--gold)}
+.form .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.select-wrap{position:relative}
+.select-wrap::after{content:'⌄';position:absolute;right:16px;top:12px;pointer-events:none;color:var(--sand)}
+.form-note{font-size:14px;color:#626258;margin-top:14px}
+.form-note a{border-bottom:1px solid currentColor}
+.form-status{display:none;margin-top:18px;padding:16px 18px;border:1px solid var(--line);font-size:15px}
+.form-status.show{display:block}
+.form-status.ok{border-color:#3d7a4a;background:#eef6ef;color:#1f4d2a}
+.form-status.err{border-color:#a63d2f;background:#fbeeec;color:#6b2419}
+.form-status a{border-bottom:1px solid currentColor}
+
+@media(max-width:900px){
+.intro-grid{gap:40px}.portrait{height:480px}.steps{gap:25px}.reviews{gap:15px}.review{padding:24px}
+.area-grid{grid-template-columns:repeat(2,1fr)}.service .ec-textlink{margin-top:20px}
+.card-grid,.card-grid.four{grid-template-columns:1fr}
+.split,.split.about-split{grid-template-columns:1fr;gap:40px}
+}
+@media(max-width:640px){
+body{font-size:16px}
+.hero{height:auto;min-height:680px;padding:140px 22px 65px;background-image:linear-gradient(90deg,rgba(15,17,16,.58),rgba(15,17,16,.45)),url(../img/hero-living-room-1200.jpg);background-position:57% center}
+.hero h1{font-size:44px}.hero p{font-size:17px}.hero .ec-eyebrow{font-size:12px}
+.intro,.services,.testimonials,.areas,.market{padding:60px 0}
+.intro-grid,.service-grid,.reviews,.steps{grid-template-columns:1fr}
+.intro-grid{gap:35px}.portrait{height:440px}
+.section-top{display:block;margin-bottom:32px}.section-top p{margin-top:20px}
+.service-grid{gap:45px}.service img{height:260px}.service-copy h3{font-size:29px}
+.process{padding:60px 0}.steps{gap:30px;margin-top:35px}.step .num{margin-bottom:15px}
+.reviews{gap:18px}.review{padding:28px}
+.area-grid{column-gap:20px}.area-grid a{font-size:14px}
+.contact{padding:65px 22px}.contact-options{gap:12px;flex-direction:column}
+.google-summary{text-align:left;margin-top:24px}.google-rating{justify-content:flex-start}
+.page-head{padding:60px 0 44px}.prose,.split{padding:50px 0}.prose.tight{padding:0}.section-pad{padding:0 0 50px}
+.form{grid-template-columns:1fr}
+}
