@@ -132,7 +132,7 @@ a:hover .arrow { transform: translateX(4px); }
 @media (min-width: 640px) { .reviews.sec { padding: 56px 0; } }
 .reviews .headrow { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
 .reviews .stars { font-size: 0.9rem; color: var(--ink); align-self: auto; }
-.quotes { margin-top: 28px; align-items: start; display: grid; grid-auto-flow: column; grid-auto-columns: 84%; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; padding-bottom: 4px; }
+.quotes { margin-top: 28px; display: grid; grid-auto-flow: column; grid-auto-columns: 84%; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; padding-bottom: 4px; }
 .quotes::-webkit-scrollbar { display: none; }
 .quotes:focus-visible { outline: 2px solid var(--ink); outline-offset: 6px; }
 .quotes figure { scroll-snap-align: start; }
@@ -151,7 +151,7 @@ a:hover .arrow { transform: translateX(4px); }
 .rev-nav button:disabled { opacity: 0.3; cursor: default; }
 @media (prefers-reduced-motion: reduce) { .rev-nav button { transition: none; } }
 .quotes figure { margin: 0; display: flex; flex-direction: column; border-top: 1px solid var(--ink); padding-top: 18px; }
-.quotes blockquote { margin: 0; font-family: var(--display); font-size: 1.14rem; line-height: 1.5; }
+.quotes blockquote { margin: 0; flex: 1; font-family: var(--display); font-size: 1.14rem; line-height: 1.5; }
 .quotes figcaption { margin-top: 14px; font-size: 0.9rem; display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
 .quotes .who { font-weight: 600; }
 .quotes .type { color: var(--sand); }
@@ -554,8 +554,25 @@ html { scroll-padding-top: 96px; }
 /* Awards, under the reviews */
 /* Awards: small and quiet, under the Read All Reviews link. */
 .rev-left { display: flex; flex-direction: column; align-items: flex-start; gap: 18px; }
-.awards ul { margin: 0; padding: 0; list-style: none; display: flex; align-items: center; gap: 24px; opacity: 0.7; }
+.awards ul { margin: 0; padding: 0; list-style: none; display: flex; align-items: center; gap: 24px; }
 .awards li { display: flex; align-items: center; }
 .awards img { display: block; width: auto; }
 .awards .aw-seal { height: 62px; }
 .awards .aw-ruby { height: 41px; }
+
+/* Button feel: a quick press on tap (phones), a gentle lift on hover (mouse only, so taps never leave a stuck hover). */
+.door, .btn, .rev-nav button, .ui .stg-arrow, .switch button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+.door, .btn, .rev-nav button { transition: transform 0.28s cubic-bezier(0.2, 0.9, 0.3, 1.3), background-color 0.2s, border-color 0.2s, color 0.2s, box-shadow 0.28s; }
+.btn .arrow { transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.door:hover { transform: none; }
+@media (hover: hover) {
+  .door:hover, .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 20px -10px rgba(0, 0, 0, 0.45); }
+  .btn:hover .arrow { transform: translateX(3px); }
+}
+.door:active, .btn:active, .rev-nav button:active:not(:disabled), .switch button:active, .ui .stg-arrow:active:not(:disabled) { transform: scale(0.96); box-shadow: none; transition-duration: 0.08s; }
+.door:active { background: #fff; border-color: var(--gold); }
+.btn:active .arrow { transform: translateX(5px); }
+@media (prefers-reduced-motion: reduce) {
+  .door, .btn, .rev-nav button, .btn .arrow { transition: background-color 0.2s, border-color 0.2s, color 0.2s; }
+  .door:hover, .btn:hover, .door:active, .btn:active, .rev-nav button:active, .switch button:active, .ui .stg-arrow:active, .btn:hover .arrow, .btn:active .arrow { transform: none; }
+}

@@ -371,3 +371,9 @@
   window.addEventListener('resize', update);
   update();
 })();
+
+/* Placeholder links (listings and explore) do nothing until the listings feed is wired in. */
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[data-soon]');
+  if (a) e.preventDefault();
+});
