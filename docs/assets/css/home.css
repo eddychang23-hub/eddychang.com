@@ -170,8 +170,9 @@ a:hover .arrow { transform: translateX(4px); }
 .ui-in { font-size: min(calc(100cqw / 24.4), 14.5px); line-height: 1.45; color: var(--d-ink); padding: 0 0.875em 0.875em; text-align: left; }
 /* One phone: a rounded frame, the dashboard scrolls inside it */
 .ui.phone { aspect-ratio: 9 / 16.5; border: 7px solid #2a2b2a; border-radius: 30px; box-shadow: 0 0 0 1px rgba(255,255,255,0.22), 0 24px 60px rgba(0,0,0,0.45); }
-.ui.phone .ui-in { height: 100%; overflow-y: auto; scrollbar-width: none; padding-bottom: 1.5em; }
-.ui.phone .ui-in::-webkit-scrollbar { display: none; }
+/* The phone grows to fit its screen: no scrolling inside it, so the page scroll never gets caught. */
+.ui.phone { overflow: clip; }
+.ui.phone .ui-in { padding-bottom: 1.5em; }
 .ui .sdsteps button { display: flex; flex-direction: column; align-items: center; gap: 0.375em; width: 100%; padding: 0; background: none; border: 0; text-align: center; }
 .ui .sdsteps li.now .sdmark { background: var(--d-accent); box-shadow: none; border-color: var(--d-accent); }
 .ui .sdsteps button[aria-pressed="true"] .sdmark { box-shadow: 0 0 0 0.1875em var(--d-card), 0 0 0 0.3125em var(--d-accent); }
