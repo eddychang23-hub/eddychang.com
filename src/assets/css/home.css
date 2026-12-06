@@ -82,6 +82,7 @@ a:hover .arrow { transform: translateX(4px); }
 .fine { color: rgba(255,255,255,0.72); font-size: 0.85rem; max-width: 24rem; }
 .stars { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; font-size: 0.82rem; align-self: flex-start; }
 .stars svg { width: 78px; height: 14px; flex: none; }
+.stars:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
 .hero-photo-m { position: relative; aspect-ratio: 1; overflow: hidden; }
 .hero-photo-m img { width: 100%; height: 100%; object-fit: cover; object-position: 68% 20%; }
 .hero-photo-m::after { content: ""; position: absolute; inset: 0 0 auto 0; height: 64px; background: linear-gradient(180deg, var(--ink), rgba(23,24,24,0)); }
@@ -123,7 +124,7 @@ a:hover .arrow { transform: translateX(4px); }
 
 /* 3. Reviews (light) */
 .reviews { background: var(--paper-2); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-.reviews .headrow { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 40px; }
+.reviews .headrow { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
 .reviews .stars { font-size: 0.9rem; color: var(--ink); align-self: auto; }
 .quotes { margin-top: 40px; display: grid; grid-auto-flow: column; grid-auto-columns: 84%; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; padding-bottom: 4px; }
 .quotes::-webkit-scrollbar { display: none; }
