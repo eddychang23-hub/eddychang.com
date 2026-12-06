@@ -557,5 +557,5 @@ html { scroll-padding-top: 96px; }
 .awards ul { margin: 0; padding: 0; list-style: none; display: flex; align-items: center; gap: 24px; opacity: 0.7; }
 .awards li { display: flex; align-items: center; }
 .awards img { display: block; width: auto; }
-.awards .aw-seal { height: 52px; }
-.awards .aw-ruby { height: 34px; }
+.awards .aw-seal { height: 62px; }
+.awards .aw-ruby { height: 41px; }
