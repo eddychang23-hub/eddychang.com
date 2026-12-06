@@ -85,6 +85,7 @@ a:hover .arrow { transform: translateX(4px); }
 .stars:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
 .hero .stars { color: inherit; text-decoration: none; }
 .hero .stars-src { color: rgba(255,255,255,0.72); }
+.hero .stars-src strong { color: #fff; font-weight: 600; }
 .hero .stars:hover .stars-src { color: #fff; }
 .hero-photo-m { position: relative; aspect-ratio: 1; overflow: hidden; }
 .hero-photo-m img { width: 100%; height: 100%; object-fit: cover; object-position: 68% 20%; }
@@ -549,17 +550,15 @@ html { scroll-padding-top: 96px; }
 .market .source { margin-top: 20px; font-size: 0.8rem; color: var(--muted); }
 
 /* Awards, under the reviews */
-/* Awards: label, then the two badges, on the same three columns as the reviews above. */
-.awards { margin-top: 56px; padding-top: 36px; border-top: 1px solid var(--line); display: grid; gap: 24px; }
-.awards-lab { margin: 0; font-family: var(--display); font-size: 1.35rem; line-height: 1.25; color: var(--ink); }
-.awards ul { margin: 0; padding: 0; list-style: none; display: flex; align-items: center; gap: 36px; }
+/* Awards: the two badges, centred under the reviews. */
+.awards { margin-top: 56px; padding-top: 40px; border-top: 1px solid var(--line); }
+.awards ul { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 24px 40px; }
 .awards li { display: flex; align-items: center; }
 .awards img { display: block; width: auto; }
 .awards .aw-seal { height: 76px; }
 .awards .aw-ruby { height: 50px; }
 @media (min-width: 860px) {
-  .awards { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; align-items: center; }
-  .awards ul { grid-column: 2 / 4; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px; }
+  .awards ul { gap: 88px; }
   .awards .aw-seal { height: 112px; }
   .awards .aw-ruby { height: 72px; }
 }
