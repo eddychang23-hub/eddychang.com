@@ -344,3 +344,30 @@
   window.addEventListener('resize', draw);
   draw(); table();
 })();
+
+/* Reviews: a new order on every visit, one row that scrolls sideways, arrows on wider screens. */
+(function () {
+  var row = document.getElementById('quotes');
+  if (!row) return;
+  var items = Array.prototype.slice.call(row.children);
+  for (var i = items.length - 1; i > 0; i--) { var k = Math.floor(Math.random() * (i + 1)); var t = items[i]; items[i] = items[k]; items[k] = t; }
+  items.forEach(function (el) { row.appendChild(el); });
+  var nav = document.querySelector('.rev-nav');
+  if (!nav) return;
+  var prev = nav.querySelector('[data-dir="-1"]'), next = nav.querySelector('[data-dir="1"]');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function step() { var f = row.children[0], g = row.children[1]; return f && g ? g.offsetLeft - f.offsetLeft : row.clientWidth; }
+  function update() {
+    var max = row.scrollWidth - row.clientWidth;
+    nav.hidden = max <= 2;
+    prev.disabled = row.scrollLeft <= 2;
+    next.disabled = row.scrollLeft >= max - 2;
+  }
+  nav.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    row.scrollBy({ left: Number(b.dataset.dir) * step(), behavior: reduce ? 'auto' : 'smooth' });
+  });
+  row.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', update);
+  update();
+})();

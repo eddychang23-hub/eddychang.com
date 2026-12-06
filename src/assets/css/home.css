@@ -125,23 +125,29 @@ a:hover .arrow { transform: translateX(4px); }
 .reviews { background: var(--paper-2); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .reviews .headrow { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 40px; }
 .reviews .stars { font-size: 0.9rem; color: var(--ink); align-self: auto; }
-.quotes { margin-top: 40px; display: grid; gap: 40px; }
-.all-reviews { margin: 32px 0 0; font-size: 0.95rem; }
+.quotes { margin-top: 40px; display: grid; grid-auto-flow: column; grid-auto-columns: 84%; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; padding-bottom: 4px; }
+.quotes::-webkit-scrollbar { display: none; }
+.quotes:focus-visible { outline: 2px solid var(--ink); outline-offset: 6px; }
+.quotes figure { scroll-snap-align: start; }
+@media (max-width: 859px) { .quotes figure blockquote { font-size: 1.06rem; } }
+@media (min-width: 860px) { .quotes { grid-auto-columns: calc((100% - 80px) / 3); gap: 40px; } }
+.rev-foot { margin-top: 32px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.all-reviews { margin: 0; font-size: 0.95rem; }
 .all-reviews a { color: var(--ink); font-weight: 600; text-decoration: underline; text-decoration-color: var(--sand); text-underline-offset: 4px; }
 .all-reviews a:hover { text-decoration-color: var(--ink); }
 .all-reviews a:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
-@media (max-width: 859px) {
-  .quotes { grid-auto-flow: column; grid-auto-columns: 84%; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding-bottom: 4px; }
-  .quotes::-webkit-scrollbar { display: none; }
-  .quotes figure { scroll-snap-align: start; }
-  .quotes blockquote { font-size: 1.06rem; }
-}
+.rev-nav { display: flex; gap: 10px; }
+.rev-nav[hidden] { display: none; }
+.rev-nav button { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--ink); background: transparent; color: var(--ink); font: inherit; font-size: 1.3rem; line-height: 1; cursor: pointer; transition: background-color 0.15s, color 0.15s, opacity 0.15s; }
+.rev-nav button:hover:not(:disabled) { background: var(--ink); color: var(--paper-2); }
+.rev-nav button:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.rev-nav button:disabled { opacity: 0.3; cursor: default; }
+@media (prefers-reduced-motion: reduce) { .rev-nav button { transition: none; } }
 .quotes figure { margin: 0; display: flex; flex-direction: column; border-top: 1px solid var(--ink); padding-top: 22px; }
 .quotes blockquote { margin: 0; flex: 1; font-family: var(--display); font-size: 1.14rem; line-height: 1.5; }
 .quotes figcaption { margin-top: 22px; font-size: 0.9rem; display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
 .quotes .who { font-weight: 600; }
 .quotes .type { color: var(--sand); }
-@media (min-width: 860px) { .quotes { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px 40px; } }
 
 /* 4. Working with me: dark band, intro, a two-state switcher and real dashboard screenshots */
 .work { background: var(--ink); color: #fff; }
