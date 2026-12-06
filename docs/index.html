@@ -18,12 +18,12 @@
 <link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="./assets/css/site.css">
-<link rel="stylesheet" href="./assets/css/page.css">
+<link rel="stylesheet" href="./assets/css/home.css">
 <script src="./assets/js/site.js" defer></script>
-
+<script src="./assets/js/home.js" defer></script>
 <!-- GA4: set ga4_id in site.config.json and rebuild -->
 </head>
-<body class="has-hero">
+<body class="has-hero home">
 <a class="ec-skip" href="#main">Skip to content</a>
 <header class="ec-header" id="ec-header"><nav class="ec-nav" aria-label="Main navigation">
 <div class="ec-navside left"><a href="./">Home</a><a href="https://ecrealty.ca/recip.html">Search Homes</a><details class="ec-navdrop"><summary>Buying</summary><div class="ec-dropitems"><a href="./buying/">Buying a Home</a><a href="https://ecrealty.ca/map-search.html">Map Search</a><a href="https://ecrealty.ca/mortgage-calculator.html">Mortgage Calculator</a></div></details></div>
@@ -33,21 +33,291 @@
 </nav></header>
 
 <main id="main">
-<section class="hero" id="home"><div class="hero-content"><div class="ec-eyebrow">Eddy Chang · Edmonton real estate</div><h1>Your next move.<br>A clear plan to get there.</h1><p>Buying or selling in Edmonton? Move forward with honest advice, thoughtful preparation, and an agent who puts your goals first.</p><a class="ec-btn" href="./contact/">Let's talk about your move <span aria-hidden="true">&#x2197;&#xFE0E;</span></a><div class="hero-paths"><a href="https://ecrealty.ca/recip.html">Search Edmonton homes <span aria-hidden="true">&#x2197;&#xFE0E;</span></a><a href="#selling">I'm selling a home</a></div></div></section>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="tri" viewBox="0 0 10 10"><path d="M5 1.5 9.2 8.5H.8z" fill="currentColor"/></symbol>
+    <symbol id="st" viewBox="0 0 78 14"><g fill="#aa9360"><path id="s1" d="M7 0l2.1 4.6 4.9.6-3.6 3.4.9 5L7 11.2 2.7 13.6l.9-5L0 5.2l4.9-.6z"/><use href="#s1" x="16"/><use href="#s1" x="32"/><use href="#s1" x="48"/><use href="#s1" x="64"/></g></symbol>
+  </defs>
+</svg>
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-frame">
+    <img class="hero-photo-d" src="./assets/img/eddy-dark.jpg" alt="" width="1600" height="1066">
+    <div class="hero-fade" aria-hidden="true"></div>
+    <div class="hero-copy">
+      <h1>Your next move.<br><em>A clear plan <span style="white-space:nowrap">to get there.</span></em></h1>
+      <p class="sub">Buying or selling in Edmonton? Move forward with honest advice, thoughtful preparation, and direct access to active Edmonton residential homes.</p>
+      <div class="doors">
+        <a class="door" href="./home-evaluation/">What's My Home Worth?</a>
+        <a class="door" href="https://ecrealty.ca/recip.html">Browse Homes</a>
+      </div>
+      <p class="fine">A real number, not an algorithm's guess. No sign-up required to browse.</p>
+      <a class="stars" href="#reviews"><svg role="img" aria-label="5 out of 5 stars"><use href="#st"/></svg><span><strong>5.0</strong> from 81 Google reviews</span></a>
+    </div>
+    <div class="hero-photo-m"><img src="./assets/img/eddy-dark.jpg" alt="Eddy Chang, REALTOR®" width="1600" height="1066"></div>
+  </div>
+</section>
 
-<section class="intro" id="about"><div class="ec-wrap intro-grid"><img class="portrait" src="./assets/img/eddy-chang-portrait.jpg" alt="Eddy Chang" loading="lazy"><div><div class="ec-eyebrow">Meet Eddy Chang</div><h2>Good advice.<br>Personal attention.</h2><p class="ec-accent">Your move matters to me.</p><p>A home is a big decision. You deserve someone who listens, explains your options clearly, and helps you feel confident about the next step.</p><p>I'm Eddy. I help buyers and sellers in Edmonton navigate their move with practical advice and a plan built around their goals—from our first conversation to possession day.</p><a class="ec-btn" href="./about/">More about Eddy <span aria-hidden="true">&#x2197;&#xFE0E;</span></a></div></div></section>
+<!-- 2. Three paths: photograph left, list right on desktop (flipped against the hero) -->
+<section class="sec" id="paths">
+  <div class="wrap">
+    <div class="peek" data-peek>
+      <div class="peek-text">
+        <h2>Where would you like to start?</h2>
+        <ul class="peek-rows">
+          <li><a href="#work" data-peek-to="selling" class="on"><span class="t">Selling</span><span class="b">Pricing, preparation, marketing and negotiation, planned around your home and your timing.</span><svg class="arrow"><use href="#ar"/></svg></a></li>
+          <li><a href="#work" data-peek-to="buying"><span class="t">Buying</span><span class="b">Make sense of your options, know what a home is worth, and go in with a clear strategy.</span><svg class="arrow"><use href="#ar"/></svg></a></li>
+          <li><a href="#close" data-peek-to="both"><span class="t">Changing Homes</span><span class="b">Upsizing, downsizing or relocating. Sell first, buy first, or bridge: one plan for both moves.</span><svg class="arrow"><use href="#ar"/></svg></a></li>
+        </ul>
+      </div>
+      <div class="peek-frame">
+        <img data-peek-for="selling" class="on" src="./assets/img/path-selling.jpg" alt="A staged living room ready for showings" width="675" height="1200">
+        <img data-peek-for="buying" src="./assets/img/path-buying.jpg" alt="A bright kitchen and dining area" width="741" height="1200">
+        <img data-peek-for="both" src="./assets/img/path-move.jpg" alt="A bright living room with tall windows" width="1400" height="933">
+      </div>
+    </div>
+  </div>
+</section>
 
-<section class="services"><div class="ec-wrap"><div class="section-top"><div><div class="ec-eyebrow">Where would you like to start?</div><h2>A plan for your next chapter.</h2></div></div><div class="service-grid"><article class="service" id="buying"><img src="./assets/img/buying-living-room.jpg" alt="Bright living room with natural light" loading="lazy"><div class="service-copy"><div class="ec-eyebrow">Buying a home</div><h3>Find a home that fits your life.</h3><p>Make sense of your options, understand a property's value, and approach your purchase with a clear strategy and someone in your corner.</p><a class="ec-btn" href="https://ecrealty.ca/recip.html">Browse homes for sale <span aria-hidden="true">&#x2197;&#xFE0E;</span></a><a class="ec-textlink" href="./buying/">How buying works</a></div></article><article class="service" id="selling"><img src="./assets/img/selling-interior.jpg" alt="Thoughtfully styled interior with a round mirror and console" loading="lazy"><div class="service-copy"><div class="ec-eyebrow">Selling a home</div><h3>Put your best home forward.</h3><p>From pricing and preparation to marketing and negotiation, get thoughtful guidance to help you make the most of your sale.</p><a class="ec-btn" href="./home-evaluation/">Request a home evaluation <span aria-hidden="true">&#x2197;&#xFE0E;</span></a><a class="ec-textlink" href="./contact/">Talk about selling</a></div></article></div></div></section>
+<!-- 3. Reviews -->
+<section class="sec reviews" id="reviews">
+  <div class="wrap">
+    <div class="headrow">
+      <h2>In My Clients' Words</h2>
+      <span class="stars"><svg role="img" aria-label="5 out of 5 stars"><use href="#st"/></svg><span><strong>5.0</strong> based on 81 Google reviews</span></span>
+    </div>
+    <div class="quotes">
+      <figure>
+        <blockquote>“He spared no effort in marketing our home and did an excellent job with negotiating on our behalf and navigating us through the entire process.”</blockquote>
+        <figcaption><span class="who">Kim F.</span><span class="type">Seller</span></figcaption>
+      </figure>
+      <figure>
+        <blockquote>“As first time home buyers, he thoughtfully took the time to thoroughly walk through each step of the process of buying our first home.”</blockquote>
+        <figcaption><span class="who">Winston B.</span><span class="type">Buyer</span></figcaption>
+      </figure>
+      <figure>
+        <blockquote>“His expertise and attention to detail was apparent from the very beginning. Eddy was always very responsive and was available whenever needed.”</blockquote>
+        <figcaption><span class="who">Joan J.</span><span class="type">Sold &amp; bought?</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
 
-<section class="process"><div class="ec-wrap"><div class="ec-eyebrow">Working together</div><h2>Clear steps. Support throughout.</h2><div class="steps"><article class="step"><span class="num">01 / A conversation</span><h3>Start with your plans.</h3><p>We'll talk about what matters to you, your timing, and the questions on your mind.</p></article><article class="step"><span class="num">02 / Your strategy</span><h3>Know your next steps.</h3><p>Get a search plan or pricing and preparation advice tailored to your move.</p></article><article class="step"><span class="num">03 / Your move</span><h3>Move forward with confidence.</h3><p>Have guidance through offers, conditions, and possession, so you know what to expect along the way.</p></article></div></div></section>
+<!-- 4. Working with me: dark band. Intro, then a two-state switcher (selling / buying) with one live, tappable dashboard phone per side.
+     Both states are in the page and visible without script; the script only hides the one not picked. -->
+<section class="sec work" id="work" data-mode="switch">
+  <div class="wrap">
+    <div class="work-head">
+      <h2>What It's Like to Work With Me</h2>
+      <p class="work-intro">Every client gets a private dashboard: one link on your phone with each step, every showing, every offer and the numbers behind them. You always know where things stand, and every decision is made with the full picture. Here's what that looks like.</p>
+    </div>
 
+    <div class="switch" role="tablist" aria-label="Show the dashboard for">
+      <button type="button" role="tab" id="tab-selling" aria-controls="panel-selling" aria-selected="true">I'm Selling</button>
+      <button type="button" role="tab" id="tab-buying" aria-controls="panel-buying" aria-selected="false" tabindex="-1">I'm Buying</button>
+    </div>
 
+    <div class="dash" id="panel-selling" role="tabpanel" aria-labelledby="tab-selling">
+      <div class="dash-text">
+        <h3>See your sale move.</h3>
+        <p class="dash-lede">The whole road from getting ready to closing day, what buyers are saying, and every offer in plain words.</p>
+        <ul class="facts">
+          <li><b>What Buyers Really Thought</b><span>Feedback from every showing, in plain words.</span></li>
+          <li><b>Interest as It Builds</b><span>Views, favourites and showings on your listing.</span></li>
+          <li><b>Offers in Plain Words</b><span>Every term, and what you’d walk away with.</span></li>
+        </ul>
+        <p class="phone-hint">Try it: tap around and swipe the cards.</p>
+        <a class="btn light" href="./home-evaluation/">What's My Home Worth?</a>
+      </div>
+      <div class="dash-shots">
+        <div class="ui phone" role="group" aria-label="A sample seller's dashboard you can try: tap a stage, swipe through getting ready, showings, the offer and the net sheet. Names and details are made up."><div class="ui-in">
+  <div class="top"><b class="hi">Hi Hana</b><span class="sub">123 Main St NW</span></div>
+  <div class="sdsec"><h4>Where We Are</h4><ol class="sdsteps"><li class="now"><button type="button" data-step="0" aria-pressed="true"><span class="sdmark"></span><span class="sdlabel">Getting Ready</span></button></li><li class=""><button type="button" data-step="1" aria-pressed="false"><span class="sdmark"></span><span class="sdlabel">On the Market</span></button></li><li class=""><button type="button" data-step="2" aria-pressed="false"><span class="sdmark"></span><span class="sdlabel">Offers</span></button></li><li class=""><button type="button" data-step="3" aria-pressed="false"><span class="sdmark"></span><span class="sdlabel">Sold Firm</span></button></li><li class=""><button type="button" data-step="4" aria-pressed="false"><span class="sdmark"></span><span class="sdlabel">Closing Day</span></button></li></ol><p class="sdnow" id="sd-now">Getting Ready</p><p class="sdwords" id="sd-words" aria-live="polite">We're getting your home ready for photos on Thu, Dec 3, and to go live on Mon, Dec 7.</p></div>
+  <div class="sdsec stages">
+    <div class="stg-track" id="stg-track">
+    <section class="stg" aria-label="Stage 1 of 6: Before we go live"><h4>Before We Go Live</h4><ul><li class="sdrow"><span class="sddate"><span class="sddow">Fri</span><span class="sdday">27</span><span class="sdmon">Nov</span></span><span class="sdwhat"><span class="sdkind">Walk-through</span><span class="sdtitle">Home Prep Walk-through</span><span class="sdtime">4:00 – 5:00 p.m.</span></span></li><li class="sdrow"><span class="sddate"><span class="sddow">Sun</span><span class="sdday">29</span><span class="sdmon">Nov</span></span><span class="sdwhat"><span class="sdkind">Confirmed</span><span class="sdtitle">Painter Coming</span><span class="sdtime">9:00 a.m.</span></span></li><li class="sdrow"><span class="sddate"><span class="sddow">Thu</span><span class="sdday">3</span><span class="sdmon">Dec</span></span><span class="sdwhat"><span class="sdkind">Photos</span><span class="sdtitle">Photo &amp; Media Day</span><span class="sdtime">10:00 a.m.</span></span></li><li class="sdrow"><span class="sddate"><span class="sddow">Mon</span><span class="sdday">7</span><span class="sdmon">Dec</span></span><span class="sdwhat"><span class="sdkind">Milestone</span><span class="sdtitle">Your Home Goes Live</span></span></li></ul></section>
+    <section class="stg" aria-label="Stage 2 of 6: What we’re hearing"><h4>What We’re Hearing</h4>
+    <div class="htally"><div class="htotal"><b>7</b><span>showings</span></div><ul class="hcounts"><li><b>4</b><span>Interested</span></li><li><b>1</b><span>Lukewarm</span></li><li><b>1</b><span>Not for Them</span></li><li><b>1</b><span>Waiting</span></li></ul></div>
+    <ul class="hlist" id="hlist"><li class="hrow"><span class="sddate"><span class="sddow">Thu</span><span class="sdday">17</span><span class="sdmon">Dec</span></span><span class="hwhat"><span class="htag good">Offer Received</span><span class="htime">5:30 p.m.</span><span class="hnote">Higher price, but they need to sell their home first.</span></span></li><li class="hrow"><span class="sddate"><span class="sddow">Wed</span><span class="sdday">16</span><span class="sdmon">Dec</span></span><span class="hwhat"><span class="htag good">Offer Received</span><span class="htime">7:00 p.m.</span><span class="hnote">Wrote after their second look.</span></span></li><li class="hrow"><span class="sddate"><span class="sddow">Mon</span><span class="sdday">14</span><span class="sdmon">Dec</span></span><span class="hwhat"><span class="htag good">Wants to Write</span><span class="htime">4:00 p.m.</span><span class="hnote">Second showing coming. Talking to their lender this week.</span></span></li><li class="hrow more"><span class="sddate"><span class="sddow">Sat</span><span class="sdday">12</span><span class="sdmon">Dec</span></span><span class="hwhat"><span class="htag good">Liked It</span><span class="htime">5:00 p.m.</span><span class="hnote">Loved the kitchen and the big yard.</span></span></li><li class="hrow more"><span class="sddate"><span class="sddow">Tue</span><span class="sdday">15</span><span class="sdmon">Dec</span></span><span class="hwhat"><span class="htag wait">No Reply Yet</span><span class="htime">11:00 a.m.</span></span></li><li class="hrow more"><span class="sddate"><span class="sddow">Sun</span><span class="sdday">13</span><span class="sdmon">Dec</span></span><span class="hwhat"><span class="htag no">Not for Them</span><span class="htime">12:00 p.m.</span><span class="hnote">Wanted a double garage.</span></span></li><li class="hrow more"><span class="sddate"><span class="sddow">Sat</span><span class="sdday">12</span><span class="sdmon">Dec</span></span><span class="hwhat"><span class="htag mid">Lukewarm</span><span class="htime">6:30 p.m.</span><span class="hnote">Liked the location; felt the basement needs work for the price.</span></span></li></ul>
+    <button type="button" class="hmore" id="hmore" aria-expanded="false" aria-controls="hlist">Show All 7 Showings</button>
+    </section>
+    <section class="stg" aria-label="Stage 3 of 6: Offer review"><h4>Offer Review</h4>
+      <div class="ofpick" role="group" aria-label="Offers"><button type="button" aria-pressed="true" data-offer="0"><span>Offer 1</span><b>$580,000</b></button><button type="button" aria-pressed="false" data-offer="1"><span>Offer 2</span><b>$595,000</b></button></div>
+      <div id="of-body">
+      <div class="ofhead"><div><span class="ofk">Offer received Wed, Dec 16</span><b class="ofprice">$580,000</b><span class="ofsub">You’re listed at $589,900</span></div><span class="ofexp">Open Until<b>Thu, Dec 17<br>5:00 p.m.</b></span></div>
+      <ul class="nlist oflist"><li><span>Deposit</span><b>$10,000</b></li><li><span>Financing Condition</span><b>Until Dec 23</b></li><li><span>Home Inspection</span><b>Until Dec 21</b></li><li><span>Closing Day</span><b>Feb 1, 2027</b></li><li><span>Included</span><b class="wrap">Fridge, stove, washer, dryer</b></li></ul>
+      <button type="button" class="ofrow" data-act="net"><span class="ofrow-t"><b>Your Net Sheet</b><span>What you’d walk away with at $580,000</span></span><span class="ofrow-i"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></button>
+      <button type="button" class="ofrow" data-act="ct" aria-expanded="false" aria-controls="ct-doc"><span class="ofrow-t"><b>Review the Contract</b><span>Signed by the buyer Wed, Dec 16</span></span><span class="ofrow-i ofrow-chev"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></span></button>
+      <div class="ct" id="ct-doc" hidden>
+        <p class="ct-h">Residential Purchase Contract</p>
+        <p class="ct-s">Sample.</p>
+        <ol>
+          <li><b>Parties.</b> Buyer: Sam Sample. Seller: Hana Sample.</li>
+          <li><b>Property.</b> 123 Main St NW, Edmonton, Alberta. Plan 0000000, Block 1, Lot 23.</li>
+          <li><b>Price and deposit.</b> $580,000. A $10,000 deposit within 24 hours of acceptance, held in trust by the buyer’s brokerage.</li>
+          <li><b>Conditions.</b> Home inspection until 9:00 p.m., Dec 21, 2026. Financing until 9:00 p.m., Dec 23, 2026.</li>
+          <li><b>Closing Day.</b> Feb 1, 2027. Taxes and utilities adjusted to that day.</li>
+          <li><b>Included.</b> Fridge, stove, washer, dryer and window coverings. <b>Not included:</b> dining room light.</li>
+          <li><b>Seller to provide.</b> A Real Property Report with city compliance before closing day.</li>
+          <li><b>Open until.</b> 5:00 p.m., Dec 17, 2026.</li>
+        </ol>
+        <div class="ct-sig"><div><span class="ct-line signed">Sam Sample</span><span>Buyer, signed Dec 16</span></div><div><span class="ct-line"></span><span>Seller</span></div></div>
+      </div>
+      </div>
+    </section>
+    <section class="stg" aria-label="Stage 4 of 6: Sold firm"><h4>Getting to Firm</h4>
+      <p class="sdwords sum">You accepted Offer 2 at $595,000 on Fri, Dec 18. One condition left: the sale of their home.</p>
+      <ul><li class="sdrow"><span class="sddate"><span class="sddow">Sat</span><span class="sdday">19</span><span class="sdmon">Dec</span></span><span class="sdwhat"><span class="sdkind">Done</span><span class="sdtitle">Deposit Received</span><span class="sdtime">$15,000 held in trust</span></span></li><li class="sdrow"><span class="sddate"><span class="sddow">Tue</span><span class="sdday">22</span><span class="sdmon">Dec</span></span><span class="sdwhat"><span class="sdkind">Done</span><span class="sdtitle">Home Inspection Cleared</span></span></li><li class="sdrow"><span class="sddate"><span class="sddow">Mon</span><span class="sdday">28</span><span class="sdmon">Dec</span></span><span class="sdwhat"><span class="sdkind">Done</span><span class="sdtitle">Financing Approved</span></span></li><li class="sdrow"><span class="sddate"><span class="sddow">Fri</span><span class="sdday">15</span><span class="sdmon">Jan</span></span><span class="sdwhat"><span class="sdkind">Due Next</span><span class="sdtitle">Sale of Their Home</span><span class="sdtime">By 9:00 p.m.</span></span></li><li class="sdrow"><span class="sddate"><span class="sddow">Fri</span><span class="sdday">15</span><span class="sdmon">Jan</span></span><span class="sdwhat"><span class="sdkind">Milestone</span><span class="sdtitle">Your Home Is Sold Firm</span></span></li></ul>
+      <ul class="nlist oflist"><li><span>Your Lawyer</span><b>Pat Sample, Sample Law</b></li><li><span>Final Walk-through</span><b>Sun, Feb 28</b></li><li><span>Closing Day</span><b>Mon, Mar 1</b></li></ul>
+    </section>
+    <section class="stg" aria-label="Stage 5 of 6: Closing day"><h4>Closing Day</h4>
+      <p class="sdwords sum">Mon, Mar 1, 2027. Here’s what’s left before you hand over the keys.</p>
+      <ul class="todo"><li><button type="button" aria-pressed="true">Book the movers</button></li><li><button type="button" aria-pressed="true">Sign the transfer papers with your lawyer</button></li><li><button type="button" aria-pressed="false">Send your mortgage account number to your lawyer</button></li><li><button type="button" aria-pressed="false">Forward your mail</button></li><li><button type="button" aria-pressed="false">Book the final clean</button></li><li><button type="button" aria-pressed="false">Leave keys, garage remotes and manuals</button></li></ul>
+      <ul class="nlist oflist"><li><span>Keys Go To</span><b>Eddy, your REALTOR®</b></li></ul>
+    </section>
+    <section class="stg" aria-label="Stage 6 of 6: Your net sheet"><h4>Your Net Sheet</h4>
+    <div class="nprice"><span>If it sells for</span><div class="nstep"><button type="button" data-net="-5000" aria-label="Lower the price by $5,000">−</button><b id="net-price">$589,900</b><button type="button" data-net="5000" aria-label="Raise the price by $5,000">+</button></div></div>
+    <ul class="nlist"><li><span>Selling Costs <i>Commission, GST and legal fees</i></span><b id="net-sell">−$23,982</b></li><li><span>Paint</span><b>−$3,000</b></li><li><span>Steam Clean</span><b>−$350</b></li><li><span>Title Insurance</span><b>−$450</b></li><li><span>Real Property Report</span><b>−$700</b></li><li><span>Mortgage Discharge Fee</span><b>−$300</b></li><li class="nsub"><span>Closing Costs</span><b id="net-close">−$28,782</b></li><li><span>Mortgage Payout</span><b>−$312,400</b></li></ul>
+    <div class="ntotal"><span>Estimated in Your Pocket</span><b id="net-total" aria-live="polite">$248,718</b></div>
+    </section>
+    </div>
+    <div class="stg-nav"><button type="button" class="stg-arrow" data-stg="-1" aria-label="Previous stage">‹</button><span class="stg-dots"><button type="button" aria-label="Before we go live" aria-current="true"></button><button type="button" aria-label="What we’re hearing"></button><button type="button" aria-label="Offer review"></button><button type="button" aria-label="Sold firm"></button><button type="button" aria-label="Closing day"></button><button type="button" aria-label="Your Net Sheet"></button></span><button type="button" class="stg-arrow" data-stg="1" aria-label="Next stage">›</button></div>
+  </div>
+</div></div>
+      </div>
+      <div class="dash-swap"><button type="button" class="btn ghost-light" data-swap="buying">See What Buying Looks Like</button></div>
+    </div>
 
-<section class="testimonials" id="reviews"><div class="ec-wrap"><div class="section-top"><div><div class="ec-eyebrow">In my clients' words</div><h2>The experience matters.</h2></div><div class="google-summary" aria-label="Rated 5.0 out of 5 from 80 Google reviews"><div class="google-rating"><span>5.0</span><span class="stars" aria-hidden="true">★★★★★</span></div><p>Based on 80 Google reviews</p></div></div><div class="reviews"><article class="review"><div class="stars" aria-label="5 stars">★★★★★</div><blockquote>“As first time home buyers, he thoughtfully took the time to thoroughly walk through each step of the process of buying our first home.”</blockquote><cite>Winston B.<small>First-time home buyer</small></cite></article><article class="review"><div class="stars" aria-label="5 stars">★★★★★</div><blockquote>“He spared no effort in marketing our home and did an excellent job with negotiating on our behalf and navigating us through the entire process.”</blockquote><cite>Kim F.<small>Home seller</small></cite></article><article class="review"><div class="stars" aria-label="5 stars">★★★★★</div><blockquote>“His expertise and attention to detail was apparent from the very beginning. Eddy was always very responsive and was available whenever needed.”</blockquote><cite>Joan J.<small>Client</small></cite></article></div></div></section>
+    <div class="dash" id="panel-buying" role="tabpanel" aria-labelledby="tab-buying">
+      <div class="dash-text">
+        <h3>Keep every home clear.</h3>
+        <p class="dash-lede">By the fifth showing, homes blur together. Each one you tour is saved with its listing sheet, sales history and directions.</p>
+        <ul class="facts">
+          <li><b>The Real Monthly Cost</b><span>A budget for each home before you fall for it.</span></li>
+          <li><b>Your First Impressions</b><span>Ratings and notes, saved right after each showing.</span></li>
+          <li><b>A Clear Path to the Keys</b><span>A checklist from accepted offer to closing day.</span></li>
+        </ul>
+        <p class="phone-hint">Try it: open a home, switch tabs, rate it.</p>
+        <a class="btn ghost-light" href="https://ecrealty.ca/recip.html">Browse Homes</a>
+      </div>
+      <div class="dash-shots">
+        <div class="ui phone" role="group" aria-label="A sample buyer's dashboard you can try: open a home, switch between its sheet, history, expenses and your feedback, and rate it. Addresses and details are made up."><div class="ui-in" id="buyer-ui">
+  <div class="top"><b class="hi">Hi Sam</b><span class="sub">3 homes toured</span></div>
+  <div class="card on"><div class="hc"><span class="hph"><svg viewBox="0 0 64 48" aria-hidden="true"><path d="M8 24 32 6l24 18"/><path d="M14 20v22h36V20"/><path d="M27 42V30h10v12"/><path d="M18 26h6v6h-6zM40 26h6v6h-6z"/><path d="M43 12v-4h5v8"/></svg></span><span class="hinfo"><b>123 Main St NW, Edmonton</b><span class="hprice">$589,900</span><span class="hmeta">4 bed, 3.5 bath, 2,146 sq ft</span></span></div><div class="tabs"><span>MLS Sheet</span><span>History</span><span>Expenses</span><span class="on">Feedback</span></div>
+    <p class="fbq">Do you like the home?</p><div class="yn"><button type="button">Yes</button><button type="button">No</button></div>
+    <p class="fbq">How does it rate?</p><ul class="rates"><li><span>Area and Location</span><span class="ustars"><button type="button" aria-label="1 of 5"><svg viewBox="0 0 14 14"><use href="#s1"/></svg></button><button type="button" aria-label="2 of 5"><svg viewBox="0 0 14 14"><use href="#s1"/></svg></button><button type="button" aria-label="3 of 5"><svg viewBox="0 0 14 14"><use href="#s1"/></svg></button><button type="button" aria-label="4 of 5"><svg viewBox="0 0 14 14"><use href="#s1"/></svg></button><button type="button" aria-label="5 of 5"><svg viewBox="0 0 14 14"><use href="#s1"/></svg></button></span></li><li><span>Space and Layout</span><span class="ustars"><button type="button" aria-label="1 of 5"><svg viewBox="0 0 14 14"><use href="#s1"/></svg></button><button type="button" aria-label="2 of 5"><svg viewBox="0 0 14 14"><use href="#s1"/></svg></button><button type="button" aria-label="3 of 5"><svg viewBox="0 0 14 14"><use href="#s1"/></svg></button><button type="button" aria-label="4 of 5"><svg viewBox="0 0 14 14"><use href="#s1"/></svg></button><button type="button" aria-label="5 of 5"><svg viewBox="0 0 14 14"><use href="#s1"/></svg></button></span></li><li><span>Condition and Finishes</span><span class="ustars"><button type="button" aria-label="1 of 5"><svg viewBox="0 0 14 14"><use href="#s1"/></svg></button><button type="button" aria-label="2 of 5"><svg viewBox="0 0 14 14"><use href="#s1"/></svg></button><button type="button" aria-label="3 of 5"><svg viewBox="0 0 14 14"><use href="#s1"/></svg></button><button type="button" aria-label="4 of 5"><svg viewBox="0 0 14 14"><use href="#s1"/></svg></button><button type="button" aria-label="5 of 5"><svg viewBox="0 0 14 14"><use href="#s1"/></svg></button></span></li></ul>
+    <p class="fbq">Overall, 10 being perfect</p><div class="score"><button type="button">1</button><button type="button">2</button><button type="button">3</button><button type="button">4</button><button type="button">5</button><button type="button">6</button><button type="button">7</button><button type="button">8</button><button type="button">9</button><button type="button">10</button></div>
+    <p class="fbq">Notes</p><div class="fbnote">What you liked, what you didn’t, questions to ask…</div>
+  </div>
+  <div class="card"><div class="hc"><span class="hph"><svg viewBox="0 0 64 48" aria-hidden="true"><path d="M8 24 32 6l24 18"/><path d="M14 20v22h36V20"/><path d="M27 42V30h10v12"/><path d="M18 26h6v6h-6zM40 26h6v6h-6z"/><path d="M43 12v-4h5v8"/></svg></span><span class="hinfo"><b>456 Elm St NW, Edmonton</b><span class="hprice">$624,900</span><span class="hmeta">4 bed, 2.5 bath, 2,310 sq ft</span></span></div></div>
+  <div class="card"><div class="hc"><span class="hph"><svg viewBox="0 0 64 48" aria-hidden="true"><path d="M8 24 32 6l24 18"/><path d="M14 20v22h36V20"/><path d="M27 42V30h10v12"/><path d="M18 26h6v6h-6zM40 26h6v6h-6z"/><path d="M43 12v-4h5v8"/></svg></span><span class="hinfo"><b>789 Oak Ave NW, Edmonton</b><span class="hprice">$612,000</span><span class="hmeta">5 bed, 3.5 bath, 2,204 sq ft</span></span></div></div>
+</div></div>
+      </div>
+      <div class="dash-swap"><button type="button" class="btn ghost-light" data-swap="selling">See What Selling Looks Like</button></div>
+    </div>
+  </div>
+</section>
 
-<section class="areas" id="communities"><div class="ec-wrap"><div class="section-top"><div><div class="ec-eyebrow">Explore Edmonton</div><h2>Find your part of the city.</h2></div><p>Have an area in mind? Start exploring available homes, then let's talk about what fits.</p></div><div class="area-grid"><a href="https://ecrealty.ca/homes-for-sale-in-northwest-edmonton.html" target="_blank" rel="noopener">Northwest<span aria-hidden="true">&#x2197;&#xFE0E;</span></a><a href="https://ecrealty.ca/homes-for-sale-in-northeast-edmonton.html" target="_blank" rel="noopener">Northeast<span aria-hidden="true">&#x2197;&#xFE0E;</span></a><a href="https://ecrealty.ca/homes-for-sale-in-central-edmonton.html" target="_blank" rel="noopener">Central<span aria-hidden="true">&#x2197;&#xFE0E;</span></a><a href="https://ecrealty.ca/homes-for-sale-in-the-university-and-whyte-ave-area.html" target="_blank" rel="noopener">University &amp; Whyte Ave<span aria-hidden="true">&#x2197;&#xFE0E;</span></a><a href="https://ecrealty.ca/homes-for-sale-in-west-edmonton.html" target="_blank" rel="noopener">West<span aria-hidden="true">&#x2197;&#xFE0E;</span></a><a href="https://ecrealty.ca/homes-for-sale-in-south-edmonton.html" target="_blank" rel="noopener">South Edmonton<span aria-hidden="true">&#x2197;&#xFE0E;</span></a><a href="https://ecrealty.ca/homes-for-sale-in-southwest-edmonton.html" target="_blank" rel="noopener">Southwest<span aria-hidden="true">&#x2197;&#xFE0E;</span></a><a href="https://ecrealty.ca/homes-for-sale-in-southeast-edmonton.html" target="_blank" rel="noopener">Southeast<span aria-hidden="true">&#x2197;&#xFE0E;</span></a></div></div></section>
+<!-- 5. Market snapshot (summary of the dashboard's Market Stats page) -->
+<section class="sec market" id="market">
+  <div class="wrap">
+    <div class="grid">
+      <div class="reading">
+        <h2>Greater Edmonton Market, October 2026</h2>
+        <p class="verdict">Seller's Market, Cooling</p>
+        <p class="lede">Prices are flat on last year, with 15% more homes for sale and 8% fewer sold.</p>
+      </div>
+      <div class="meter">
+        <p class="lab">Absorption Rate</p>
+        <p class="val">25.0%</p>
+        <p class="chgs"><span class="pair"><span class="chg down down-dir"><svg aria-hidden="true"><use href="#tri"/></svg><span class="sr">down </span>6.4 pts</span> <span class="per">vs Last Year</span></span><span class="pair"><span class="chg flat up-dir"><svg aria-hidden="true"><use href="#tri"/></svg><span class="sr">up </span>0.2 pts</span> <span class="per">vs Last Month</span></span></p>
+        <div class="bar" role="img" aria-label="Market balance: at 25.0% the market sits in seller's range. Last year it was 31.4%. Under 14% is a buyer's market, 14 to 21% is balanced, over 21% is a seller's market."><span class="seg b"></span><span class="seg m"></span><span class="seg s"></span><i class="now"></i><i class="then"></i></div>
+        <p class="segs" aria-hidden="true"><span class="b">Buyer's</span><span class="m">Balanced</span><span class="s">Seller's</span></p>
+        <p class="key"><span><i class="k now"></i>Now</span><span><i class="k then"></i>Last year, 31.4%</span></p>
+      </div>
+    </div>
+    <dl class="figures">
+      <div><dt>Average Sold Price</dt><dd>$457,641<small><span class="pair"><span class="chg flat up-dir"><svg aria-hidden="true"><use href="#tri"/></svg><span class="sr">up </span>0.5%</span> <span class="per">vs Last Year</span></span><span class="pair"><span class="chg down down-dir"><svg aria-hidden="true"><use href="#tri"/></svg><span class="sr">down </span>2.0%</span> <span class="per">vs Last Month</span></span></small></dd></div>
+      <div><dt>Homes Sold</dt><dd>1,882<small><span class="pair"><span class="chg down down-dir"><svg aria-hidden="true"><use href="#tri"/></svg><span class="sr">down </span>8.3%</span> <span class="per">vs Last Year</span></span><span class="pair"><span class="chg down down-dir"><svg aria-hidden="true"><use href="#tri"/></svg><span class="sr">down </span>3.5%</span> <span class="per">vs Last Month</span></span></small></dd></div>
+      <div><dt>Homes for Sale</dt><dd>7,529<small><span class="pair"><span class="chg up up-dir"><svg aria-hidden="true"><use href="#tri"/></svg><span class="sr">up </span>15.1%</span> <span class="per">vs Last Year</span></span><span class="pair"><span class="chg down down-dir"><svg aria-hidden="true"><use href="#tri"/></svg><span class="sr">down </span>4.4%</span> <span class="per">vs Last Month</span></span></small></dd></div>
+      <div><dt>New Listings</dt><dd>3,264<small><span class="pair"><span class="chg up up-dir"><svg aria-hidden="true"><use href="#tri"/></svg><span class="sr">up </span>2.9%</span> <span class="per">vs Last Year</span></span><span class="pair"><span class="chg down down-dir"><svg aria-hidden="true"><use href="#tri"/></svg><span class="sr">down </span>11.2%</span> <span class="per">vs Last Month</span></span></small></dd></div>
+    </dl>
+    <div class="chart" id="price-chart">
+      <div class="chart-head">
+        <h3 id="chart-title">Average Sold Price, This Year vs Last Year</h3>
+        <div class="chart-types" role="group" aria-label="Property type">
+          <button type="button" data-type="all" aria-pressed="true" aria-label="All Types"><span class="l">All Types</span><span class="s">All</span></button>
+          <button type="button" data-type="detached" aria-pressed="false">Detached</button>
+          <button type="button" data-type="semi" aria-pressed="false" aria-label="Half Duplex"><span class="l">Half Duplex</span><span class="s">Duplex</span></button>
+          <button type="button" data-type="row" aria-pressed="false">Townhouse</button>
+          <button type="button" data-type="apartment" aria-pressed="false">Apartment</button>
+        </div>
+      </div>
+      <div class="chart-sub">
+        <div>
+          <p class="chart-read" id="chart-read" aria-live="polite"></p>
+          <button type="button" class="chart-toggle" id="chart-toggle" aria-pressed="false" aria-controls="chart-table">Show as a Table</button>
+        </div>
+        <p class="chart-legend"><span><i class="k now"></i><span class="l">This Year</span></span><span><i class="k then"></i><span class="l">Last Year</span></span></p>
+      </div>
+      <div class="chart-plot">
+        <svg id="chart-svg" role="img" aria-labelledby="chart-title chart-read" tabindex="0" preserveAspectRatio="none"></svg>
+        <div class="chart-tip" id="chart-tip" hidden></div>
+      </div>
+      <div class="chart-table" id="chart-table" hidden></div>
+    </div>
+    <p class="source">Source: REALTORS® Association of Edmonton, Greater Edmonton Area monthly statistics.</p>
+  </div>
+</section>
 
-<section class="contact" id="contact"><div class="ec-eyebrow">Your next step</div><h2>Thinking about a move?<br><span class="ec-accent">Let's talk it through.</span></h2><p>Whether you're ready to get started or just exploring your options, let's discuss your timing, questions, and next steps.</p><a class="ec-btn solid" href="./contact/">Talk with Eddy <span aria-hidden="true">&#x2197;&#xFE0E;</span></a><div class="contact-options"><a href="tel:7802663552">780-266-3552</a><a href="mailto:echang@royallepage.ca">echang@royallepage.ca</a></div></section>
+<!-- Explore: areas, search tools and pages on this site -->
+<section class="sec find" id="find">
+  <div class="wrap">
+    <h2>Explore on Your Own</h2>
+    <p class="lede">Browse by area, jump into a search, or read up first. No sign-up needed for any of it.</p>
+    <div class="explore">
+      <div>
+        <h3>By Area</h3>
+        <ul class="tiles">
+          <li><a href="https://ecrealty.ca/homes-for-sale-in-central-edmonton.html" target="_blank" rel="noopener">Central Edmonton</a></li>
+          <li><a href="https://ecrealty.ca/homes-for-sale-in-west-edmonton.html" target="_blank" rel="noopener">West Edmonton</a></li>
+          <li><a href="https://ecrealty.ca/homes-for-sale-in-south-edmonton.html" target="_blank" rel="noopener">South Edmonton</a></li>
+          <li><a href="https://ecrealty.ca/homes-for-sale-in-southwest-edmonton.html" target="_blank" rel="noopener">Southwest Edmonton</a></li>
+        </ul>
+        <p class="more"><a class="link" href="https://ecrealty.ca/recip.html" target="_blank" rel="noopener">All Areas <svg class="arrow"><use href="#ar"/></svg></a><a class="link" href="https://ecrealty.ca/map-search.html" target="_blank" rel="noopener">Open the Map <svg class="arrow"><use href="#ar"/></svg></a></p>
+      </div>
+      <div>
+        <h3>Search Tools</h3>
+        <ul class="rows">
+          <li><a href="https://ecrealty.ca/recip.html" target="_blank" rel="noopener"><b>Search All Homes</b><small>Every active Edmonton listing, with your own filters</small></a></li>
+          <li><a href="https://ecrealty.ca/map-search.html" target="_blank" rel="noopener"><b>Map Search</b><small>Draw the area you want and see what's for sale</small></a></li>
+          <li><a href="https://ecrealty.ca/mortgage-calculator.html" target="_blank" rel="noopener"><b>Mortgage Calculator</b><small>Work out a monthly payment before you look</small></a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Read Up First</h3>
+        <ul class="rows plain">
+          <li><a href="./buying/"><b>Buying a Home</b></a></li>
+          <li><a href="./home-evaluation/"><b>Getting a Home Evaluation</b></a></li>
+          <li><a href="./about/"><b>About Me</b></a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 9. Closing -->
+<section class="sec close" id="close">
+  <div class="wrap">
+    <h2>Curious what your home could sell for?</h2>
+    <p>Ask me for a home value estimate. It's prepared by me from recent sales near you, at no cost and with no obligation to list.</p>
+    <div class="acts">
+      <a class="btn light" href="./home-evaluation/">What's My Home Worth? <svg class="arrow"><use href="#ar"/></svg></a>
+      <a class="btn ghost-light" href="./contact/">Let's Talk</a>
+    </div>
+  </div>
+</section>
 
 </main>
 <footer class="ec-footer"><div class="ec-wrap"><img class="ec-footer-logo" src="./assets/img/logo-eddy-chang-charcoal.svg" alt="Eddy Chang Real Estate" loading="lazy"><div class="ec-brokerage">ROYAL LEPAGE NORALTA REAL ESTATE</div><p>3018 Calgary Trail, Edmonton, AB T6J 6V4</p><p><a href="tel:7802663552">780-266-3552</a> · <a href="mailto:echang@royallepage.ca">echang@royallepage.ca</a></p><div class="ec-social"><a href="https://ecrealty.ca/recip.html">Search Edmonton Homes</a><a href="https://www.instagram.com/eddychangg/">Instagram</a><a href="https://www.facebook.com/ECRealty.YEG">Facebook</a><a href="https://www.linkedin.com/in/eddy-chang-2880736b/">LinkedIn</a></div><div class="ec-legal"><p>© 2026 Eddy Chang. All rights reserved. · <a href="./privacy/">Privacy Policy</a></p><p>Eddy Chang is a licensed REALTOR® with Royal LePage Noralta Real Estate, independently owned and operated. Not intended to solicit properties currently listed for sale or buyers under contract. The trademarks REALTOR®, REALTORS® and the REALTOR® logo are controlled by The Canadian Real Estate Association (CREA) and identify real estate professionals who are members of CREA.</p></div></div></footer>

@@ -124,6 +124,7 @@ def render_page(meta, content, path):
         .replace("{{body_class}}", meta.get("body_class", "interior"))
         .replace("{{canonical}}", f"{BASE_URL}/{path}")
         .replace("{{extra_head}}", meta.get("extra_head", ""))
+        .replace("{{page_css}}", meta.get("page_css", "page.css"))
         .replace("{{ga}}", ga_snippet())
         .replace("{{header}}", HEADER)
         .replace("{{footer}}", FOOTER)

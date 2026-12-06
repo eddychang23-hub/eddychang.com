@@ -22,6 +22,7 @@
   document.querySelectorAll('form[data-form]').forEach(function (form) {
     form.addEventListener('submit', function (e) {
       e.preventDefault();
+      if (form.hasAttribute('data-off')) return; // forms paused: the page says to call or email
       if (form.elements.website && form.elements.website.value) return; // honeypot filled: a bot
 
       var status = form.querySelector('.form-status');
