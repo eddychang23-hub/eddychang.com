@@ -532,3 +532,12 @@ abbr[title] { text-decoration: none; }
 @media (max-width: 640px) { .hero { padding-top: 80px; } }
 html { scroll-padding-top: 96px; }
 .market .source { margin-top: 20px; font-size: 0.8rem; color: var(--muted); }
+
+/* Awards, under the reviews */
+.awards { margin-top: 48px; padding-top: 28px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; align-items: center; gap: 20px 48px; }
+.awards-lab { font-size: 0.95rem; font-weight: 600; }
+.awards ul { display: flex; flex-wrap: wrap; align-items: center; gap: 24px 48px; }
+.awards img { width: auto; }
+.awards .aw-seal { height: 84px; }
+.awards .aw-ruby { height: 58px; }
+@media (max-width: 640px) { .awards .aw-seal { height: 68px; } .awards .aw-ruby { height: 46px; } }
