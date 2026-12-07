@@ -128,28 +128,39 @@ a:hover .arrow { transform: translateX(4px); }
 
 /* 3. Reviews (light) */
 .reviews { background: var(--paper-2); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-.reviews.sec { padding: 44px 0; }
-@media (min-width: 640px) { .reviews.sec { padding: 56px 0; } }
-.reviews .headrow { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
-.reviews .stars { font-size: 0.9rem; color: var(--ink); align-self: auto; }
-.quotes { margin-top: 28px; display: grid; grid-auto-flow: column; grid-auto-columns: 84%; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; padding-bottom: 4px; }
+.reviews.sec { padding: 48px 0; }
+@media (min-width: 640px) { .reviews.sec { padding: 64px 0; } }
+.reviews .headrow { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 10px 32px; }
+.reviews .stars { font-size: 0.92rem; color: var(--ink); align-self: auto; }
+.rev-stage { position: relative; margin-top: 32px; }
+.quotes { display: grid; grid-auto-flow: column; grid-auto-columns: 84%; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; padding-bottom: 4px; }
 .quotes::-webkit-scrollbar { display: none; }
 .quotes:focus-visible { outline: 2px solid var(--ink); outline-offset: 6px; }
 .quotes figure { scroll-snap-align: start; }
 @media (max-width: 859px) { .quotes figure blockquote { font-size: 1.06rem; } }
 @media (min-width: 860px) { .quotes { grid-auto-columns: calc((100% - 80px) / 3); gap: 40px; } }
-.rev-foot { margin-top: 20px; display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+.rev-nav { display: flex; justify-content: center; gap: 10px; margin-top: 18px; }
+.rev-nav[hidden] { display: none; }
+.rev-nav button { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--ink); background: var(--paper-2); color: var(--ink); font: inherit; font-size: 1.3rem; line-height: 1; cursor: pointer; transition: background-color 0.15s, color 0.15s, opacity 0.15s; }
+.rev-nav button:hover:not(:disabled) { background: var(--ink); color: var(--paper-2); }
+.rev-nav button:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.rev-nav button:disabled { opacity: 0.3; cursor: default; }
+@media (min-width: 860px) {
+  .rev-nav { position: absolute; inset: 50% 0 auto; transform: translateY(-50%); margin-top: 0; justify-content: space-between; pointer-events: none; z-index: 2; }
+  .rev-nav button { pointer-events: auto; }
+}
+@media (min-width: 860px) and (max-width: 1399px) {
+  .rev-stage { padding-inline: 58px; }
+}
+@media (min-width: 1400px) {
+  .rev-nav { left: -60px; right: -60px; }
+}
+@media (prefers-reduced-motion: reduce) { .rev-nav button { transition: none; } }
+.rev-foot { margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 32px; }
 .all-reviews { margin: 0; font-size: 0.95rem; }
 .all-reviews a { color: var(--ink); font-weight: 600; text-decoration: underline; text-decoration-color: var(--sand); text-underline-offset: 4px; }
 .all-reviews a:hover { text-decoration-color: var(--ink); }
 .all-reviews a:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
-.rev-nav { display: flex; gap: 10px; }
-.rev-nav[hidden] { display: none; }
-.rev-nav button { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--ink); background: transparent; color: var(--ink); font: inherit; font-size: 1.3rem; line-height: 1; cursor: pointer; transition: background-color 0.15s, color 0.15s, opacity 0.15s; }
-.rev-nav button:hover:not(:disabled) { background: var(--ink); color: var(--paper-2); }
-.rev-nav button:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
-.rev-nav button:disabled { opacity: 0.3; cursor: default; }
-@media (prefers-reduced-motion: reduce) { .rev-nav button { transition: none; } }
 .quotes figure { margin: 0; display: flex; flex-direction: column; border-top: 1px solid var(--ink); padding-top: 18px; }
 .quotes blockquote { margin: 0; flex: 1; font-family: var(--display); font-size: 1.14rem; line-height: 1.5; }
 .quotes figcaption { margin-top: 14px; font-size: 0.9rem; display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
@@ -551,9 +562,7 @@ abbr[title] { text-decoration: none; }
 html { scroll-padding-top: 96px; }
 .market .source { margin-top: 20px; font-size: 0.8rem; color: var(--muted); }
 
-/* Awards, under the reviews */
-/* Awards: small and quiet, under the Read All Reviews link. */
-.rev-left { display: flex; flex-direction: column; align-items: flex-start; gap: 18px; }
+/* Awards, bottom-right of the reviews band */
 .awards ul { margin: 0; padding: 0; list-style: none; display: flex; align-items: center; gap: 24px; }
 .awards li { display: flex; align-items: center; }
 .awards img { display: block; width: auto; }

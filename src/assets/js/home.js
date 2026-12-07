@@ -352,6 +352,7 @@
   var items = Array.prototype.slice.call(row.children);
   for (var i = items.length - 1; i > 0; i--) { var k = Math.floor(Math.random() * (i + 1)); var t = items[i]; items[i] = items[k]; items[k] = t; }
   items.forEach(function (el) { row.appendChild(el); });
+  row.scrollLeft = 0;
   var nav = document.querySelector('.rev-nav');
   if (!nav) return;
   var prev = nav.querySelector('[data-dir="-1"]'), next = nav.querySelector('[data-dir="1"]');
