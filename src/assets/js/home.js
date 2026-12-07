@@ -83,7 +83,6 @@
     var i = typeof n === 'number' ? n : (n === undefined ? stgCur : stgAt()); stgCur = i;
     dots.forEach(function (d, k) { if (k === i) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current'); });
     arrows[0].disabled = i === 0; arrows[1].disabled = i === slides.length - 1;
-    track.style.height = slides[i].offsetHeight + 'px';
     if (i < 5) stgFrom = i;
     if (steps.length) selectStep(stgFrom);
   }
@@ -91,15 +90,16 @@
     var stgT; track.addEventListener('scroll', function () { clearTimeout(stgT); stgT = setTimeout(function () { markStg(true); }, 80); }, { passive: true });
     dots.forEach(function (d, k) { d.addEventListener('click', function () { goStg(k); }); });
     arrows.forEach(function (b) { b.addEventListener('click', function () { goStg(stgCur + (+b.dataset.stg)); }); });
+    window.addEventListener('resize', function () { if (slides.length > 1) track.scrollLeft = slides[stgCur].offsetLeft - slides[0].offsetLeft; });
     markStg();
   }
   work.querySelectorAll('.todo button').forEach(function (b) {
     b.addEventListener('click', function () { b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true'); });
   });
 
-  // Seller phone: show all showings; the net sheet recalculates as the price moves.
+  // Seller phone: toggle between latest 3 and earlier 4 showings; the net sheet recalculates as the price moves.
   var hm = document.getElementById('hmore'), hl = document.getElementById('hlist');
-  if (hm) hm.addEventListener('click', function () { var o = hl.classList.toggle('open'); hm.setAttribute('aria-expanded', o); hm.textContent = o ? 'Show Fewer' : 'Show All 7 Showings'; if (track) markStg(); });
+  if (hm) hm.addEventListener('click', function () { var o = hl.classList.toggle('open'); hm.setAttribute('aria-expanded', o); hm.textContent = o ? 'Back to Latest 3 Showings' : 'See 4 Earlier Showings'; });
   var netPrice = 595000, cad = function (n) { return '$' + Math.round(n).toLocaleString('en-CA'); };
   function net() {
     var comm = Math.min(netPrice, 100000) * 0.07 + Math.max(netPrice - 100000, 0) * 0.03, gst = comm * 0.05;
@@ -122,15 +122,20 @@
   ];
   var ARROW = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>';
   var CHEV = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg>';
-  var ofBody = document.getElementById('of-body'), ofCur = 0;
+  var ofBody = document.getElementById('of-body'), ofSlide = ofBody ? ofBody.closest('.stg') : null, ofCur = 0;
   function ofRender(i) {
     var o = OFFERS[i], li = function (k, v, w) { return '<li><span>' + k + '</span><b' + (w ? ' class="wrap"' : '') + '>' + v + '</b></li>'; };
+    if (ofSlide) ofSlide.classList.remove('ct-mode');
     ofBody.innerHTML =
+      '<div class="of-sum">' +
       '<div class="ofhead"><div><span class="ofk">Offer received ' + o.got + '</span><b class="ofprice">' + cad(o.price) + '</b><span class="ofsub">You’re listed at $589,900</span></div><span class="ofexp">Open Until<b>' + o.until + '</b></span></div>' +
       '<ul class="nlist oflist">' + li('Deposit', cad(o.dep)) + o.rows.map(function (r) { return li(r[0], r[1]); }).join('') + li('Included', o.inc, true) + '</ul>' +
       '<button type="button" class="ofrow" data-act="net"><span class="ofrow-t"><b>Your Net Sheet</b><span>What you’d walk away with at ' + cad(o.price) + '</span></span><span class="ofrow-i">' + ARROW + '</span></button>' +
       '<button type="button" class="ofrow" data-act="ct" aria-expanded="false" aria-controls="ct-doc"><span class="ofrow-t"><b>Review the Contract</b><span>Signed by the buyer ' + o.got + '</span></span><span class="ofrow-i ofrow-chev">' + CHEV + '</span></button>' +
-      '<div class="ct" id="ct-doc" hidden><p class="ct-h">Residential Purchase Contract</p><p class="ct-s">Sample.</p><ol>' +
+      '</div>' +
+      '<div class="ct" id="ct-doc" hidden>' +
+        '<button type="button" class="ct-back" data-act="ct">‹ Back to Offer ' + (i + 1) + '</button>' +
+        '<p class="ct-h">Residential Purchase Contract</p><p class="ct-s">Sample.</p><ol>' +
         '<li><b>Parties.</b> Buyer: ' + o.buyer + '. Seller: Hana Sample.</li>' +
         '<li><b>Property.</b> 123 Main St NW, Edmonton, Alberta. Plan 0000000, Block 1, Lot 23.</li>' +
         '<li><b>Price and deposit.</b> ' + cad(o.price) + '. A ' + cad(o.dep) + ' deposit within 24 hours of acceptance, held in trust by the buyer’s brokerage.</li>' +
@@ -146,15 +151,20 @@
     t.addEventListener('click', function () {
       ofCur = +t.dataset.offer;
       ofTabs.forEach(function (o) { o.setAttribute('aria-pressed', o === t); });
-      ofRender(ofCur); markStg();
+      ofRender(ofCur);
     });
   });
   if (ofBody) ofBody.addEventListener('click', function (e) {
     var b = e.target.closest('[data-act]'); if (!b) return;
     if (b.dataset.act === 'net') { netPrice = OFFERS[ofCur].price; net(); goStg(5); return; }
-    var doc = document.getElementById('ct-doc'), open = doc.hidden; doc.hidden = !open;
-    b.setAttribute('aria-expanded', open); b.querySelector('b').textContent = open ? 'Hide the Contract' : 'Review the Contract';
-    markStg();
+    var doc = document.getElementById('ct-doc'), sum = ofBody.querySelector('.of-sum'), open = doc.hidden;
+    doc.hidden = !open;
+    if (sum) sum.hidden = open;
+    if (ofSlide) ofSlide.classList.toggle('ct-mode', open);
+    var trigger = ofBody.querySelector('.ofrow[data-act="ct"]');
+    if (trigger) trigger.setAttribute('aria-expanded', open);
+    if (open) { var back = doc.querySelector('.ct-back'); if (back) back.focus(); }
+    else if (trigger) { trigger.focus(); }
   });
   net();
   work.querySelectorAll('[data-net]').forEach(function (b) { b.addEventListener('click', function () { netPrice = Math.max(400000, Math.min(800000, netPrice + (+b.dataset.net))); net(); }); });
@@ -197,7 +207,7 @@
         '<p class="pg-l"><b>AMENITIES/FEATURES</b> ' + h.feats + '</p>' +
         '<p class="pg-foot">Sample sheet. INFORMATION HEREIN DEEMED RELIABLE BUT NOT GUARANTEED</p></div>';
     }
-    if (t === 1) return '<ul class="hist">' + (h.was ? li('Price Change, Nov 28', money(h.price)) : '') + li('Listed, ' + h.listed, money(h.was || h.price)) + li('Last Sold, ' + h.sold, money(h.soldAt)) + '</ul>';
+    if (t === 1) return '<ul class="hist">' + (h.was ? li('Price Change, Nov 28', money(h.price)) : '') + li('Listed, ' + h.listed, money(h.was || h.price)) + li('Last Sold, ' + h.sold, money(h.soldAt)) + li('Year Built', h.year) + li('Property Tax', h.tax) + '</ul><p class="hist-note">Full listing and sale history saved for every home you tour.</p>';
     if (t === 2) {
       var loan = h.price * 0.8, pay = payment(loan), tax = h.price * 0.00918 / 12;
       return '<div class="box4"><div><span>Purchase Price</span><b>' + money(h.price) + '</b></div><div><span>Interest Rate</span><b>3.85%</b></div>' +
@@ -222,10 +232,11 @@
       var on = i === state.open;
       html += '<div class="card' + (on ? ' on' : '') + '"><button type="button" class="hc" data-open="' + i + '" aria-expanded="' + on + '"><span class="hph"><img src="' + h.photo + '" alt="" width="640" height="480"></span><span class="hinfo"><b>' + h.addr + ', Edmonton</b><span class="hprice">' + money(h.price) + '</span><span class="hmeta">' + h.beds + ' bed, ' + h.baths + ' bath, ' + h.sqft + ' sq ft</span></span></button>';
       if (on) {
-        html += '<div class="tabs" role="tablist">' + TABS.map(function (t, j) { return '<button type="button" role="tab" data-tab="' + j + '" aria-selected="' + (j === state.tab) + '">' + t + '</button>'; }).join('') + '</div>' + panel(h, i);
+        html += '<div class="tabs" role="tablist">' + TABS.map(function (t, j) { return '<button type="button" role="tab" data-tab="' + j + '" aria-selected="' + (j === state.tab) + '">' + t + '</button>'; }).join('') + '</div><div class="tab-panel">' + panel(h, i) + '</div>';
       }
       html += '</div>';
     });
+    if (state.open === -1) html += '<p class="buyer-empty">Tap any home above to view its MLS sheet, history, monthly budget and notes.</p>';
     box.innerHTML = html;
   }
   box.addEventListener('click', function (e) {
