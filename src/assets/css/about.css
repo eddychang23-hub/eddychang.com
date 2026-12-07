@@ -564,17 +564,22 @@ a { color: inherit; text-decoration: none; }
 }
 
 /* ==========================================================================
-   5. MEET KARA (Same #171818 charcoal, separated by a 3px muted-gold divider)
+   5. MEET KARA (Same #171818 charcoal, separated by a contained 3px muted-gold divider)
    ========================================================================== */
-.kara-sec {
+.sec.kara-sec {
   background: var(--ink);
   color: #fff;
-  border-top: 3px solid rgba(170, 147, 96, 0.38);
+  padding-top: 0;
 }
 .kara-grid {
+  border-top: 3px solid rgba(170, 147, 96, 0.38);
+  padding-top: 68px;
   display: grid;
   gap: 28px;
   align-items: center;
+}
+@media (min-width: 640px) {
+  .kara-grid { padding-top: 96px; }
 }
 @media (min-width: 900px) {
   .kara-grid {
